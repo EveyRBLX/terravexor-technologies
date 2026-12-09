@@ -33,3 +33,16 @@
     #primary-nav { background: var(--canvas); }
   }
 }
+
+.plan-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;padding-bottom:75px}
+.plan-card{display:flex;flex-direction:column;align-items:flex-start;border:1px solid var(--line);border-radius:var(--radius);padding:24px;animation:plan-enter .28s ease-out}
+.plan-card h2,.plan-card h3{margin:0 0 8px}
+.plan-card h3{font-size:14px}
+.plan-price{font-size:28px;line-height:1.2}
+.plan-limit{font-size:13px;margin:6px 0;font-weight:600}
+.plan-card ul{padding-left:20px;margin:0 0 20px}
+.plan-card .button{margin-top:auto}
+.access-entry{padding-bottom:85px}
+.access-entry p{margin-top:18px}
+@keyframes plan-enter{from{opacity:.7;transform:translateY(5px)}to{opacity:1;transform:none}}
+@media(max-width:760px){.plan-grid{grid-template-columns:1fr}}
