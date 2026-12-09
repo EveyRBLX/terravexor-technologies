@@ -83,7 +83,7 @@ fs.writeFileSync(path.join(out,'robots.txt'),'User-agent: *\nAllow: /\nDisallow:
 fs.writeFileSync(path.join(out,'sitemap.xml'),'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+pages.filter(p=>!['thank-you.html','404.html','search.html'].includes(p.file)).map(p=>'<url><loc>https://terravexor.com/'+p.file+'</loc></url>').join('')+'</urlset>');
 fs.writeFileSync(path.join(out,'images/README.txt'),'Upload the official logo here, unchanged, as TVX_Global_2008.png. The site displays a text fallback until the file is available.\n');
 console.log('Generated '+pages.length+' pages and '+downloads.length+' working download files.');
-if(!fs.existsSync(path.join(out,'images/server-room-2008.jpg'))){
+if(!process.argv.includes('--offline')&&!fs.existsSync(path.join(out,'images/server-room-2008.jpg'))){
  const response=await fetch('https://upload.wikimedia.org/wikipedia/commons/8/88/HP_server_racks_behind_glass_-_IMG_3670.jpg',{headers:{'User-Agent':'Terravexor-Demonstration-Site/1.0'},signal:AbortSignal.timeout(30000)});
  if(!response.ok)throw new Error('Could not retrieve licensed photograph: '+response.status);
  const bytes=Buffer.from(await response.arrayBuffer());if(bytes[0]!==255||bytes[1]!==216)throw new Error('Invalid photograph response');
