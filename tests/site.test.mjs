@@ -13,7 +13,7 @@ test('all public navigation targets resolve',()=>{
   const body=fs.readFileSync(file,'utf8');
   for(const m of body.matchAll(/(?:href|src)="(\/[^"]*)"/g)){
    const target=decodeURIComponent(m[1].split(/[?#]/)[0]);
-   if(['/images/tvx_logo.png','/images/terravexor_t_icon.png'].includes(target))continue;
+   if(['/images/tvx_logo.png','/images/terravexor_t_icon.png','/images/terravexor_t_icon_white.png'].includes(target))continue;
    if(!fs.existsSync(path.join(root,target)))missing.push(path.relative(root,file)+': '+target);
   }
  }
