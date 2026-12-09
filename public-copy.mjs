@@ -7,7 +7,7 @@ export function pageBody(file,body,inner){
  return body;
 }
 export function publicCopy(html){
- let s=html.replace(/<div class="demo-bar">[\s\S]*?<\/div>/g,'')
+ let s=html.replace('</head>','<link rel="icon" type="image/png" href="/images/terravexor_t_icon.png"></head>').replace(/<div class="demo-bar">[\s\S]*?<\/div>/g,'')
  .replace(/<(div|p) class="notice">[\s\S]*?<\/\1>/g,'');
  const changes=[
  ['I understand this is a fictional-company demonstration and agree to this message being stored by the site owner through Netlify Forms.','I agree to this message being stored by the site owner through Netlify Forms.'],
@@ -16,6 +16,7 @@ export function publicCopy(html){
  ['&copy; 2026 Terravexor Technologies. A fictional company and technology demonstration.','&copy; 2026 Terravexor Technologies. All rights reserved.'],
  ['a fictional enterprise IT demonstration','enterprise technology resources'],
  ['The public demonstration requires no sign-in and cannot access private systems.','This public Employee Services preview requires no sign-in and cannot access private systems.'],
+ ['The public portal is a demonstration. Use only your separately configured private lab access for real administration.','Employee Services provides public resources. Internal systems require separately configured access.'],
  ['A public demonstration of the employee intranet experience.','Employee information and workplace resources.'],
  ['Explore the public intranet layout. Announcements, people and departments shown here are fictional.','Welcome to Employee Services. Browse workplace information, resources and the department directory.'],
  ['The Employee Portal on this website is a public interface demonstration.','The Employee Portal on this website is a read-only public preview.'],
@@ -56,6 +57,7 @@ export function publicCopy(html){
  s=s.replace(/\bfictional reference\b/gi,'technical').replace(/\bfictional\b/gi,'reference');
  s=s.replace(/\b(?:a |an )?illustrative preview\b/gi,'product preview').replace(/ concept\b/g,'').replace(/ concept\b/gi,'');
  s=s.replace(/Demonstration /g,'').replace(/demonstration /g,'').replace(/demonstration/g,'reference environment');
+ s=s.replace(/Careers reference environment/g,'Careers inquiry').replace('<h2>Copyright</h2>','<h2>Copyright</h2><p>&copy; 2026 Terravexor Technologies. All rights reserved.</p>');
  s=s.replace(/TVX_ABOUT_DISCLOSURE/g,'Terravexor Technologies is a fictional enterprise technology company and an educational technology demonstration. Products, specifications, services, news and corporate identities are part of the fictional environment. This project is not an operating manufacturer, employer or commercial IT provider.');
  return s;
 }

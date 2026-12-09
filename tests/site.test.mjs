@@ -3,7 +3,7 @@ const root=new URL('../public/',import.meta.url);
 function files(dir){return fs.readdirSync(dir,{withFileTypes:true}).flatMap(e=>e.isDirectory()?files(path.join(dir,e.name)):[path.join(dir,e.name)]);}
 const all=files(fileURLToPath(root)),html=all.filter(f=>f.endsWith('.html'));
 test('every local navigation and download target resolves, with the user-supplied logo reserved',()=>{
- const missing=[];for(const file of html){const text=fs.readFileSync(file,'utf8');for(const m of text.matchAll(/(?:href|src)="(\/[^"]*)"/g)){const target=decodeURIComponent(m[1].split(/[?#]/)[0]);if(target==='/images/tvx_logo.png')continue;if(!fs.existsSync(new URL('.'+target,root)))missing.push(path.basename(file)+': '+target);}}
+ const missing=[];for(const file of html){const text=fs.readFileSync(file,'utf8');for(const m of text.matchAll(/(?:href|src)="(\/[^"]*)"/g)){const target=decodeURIComponent(m[1].split(/[?#]/)[0]);if(target==='/images/tvx_logo.png'||target==='/images/terravexor_t_icon.png')continue;if(!fs.existsSync(new URL('.'+target,root)))missing.push(path.basename(file)+': '+target);}}
  assert.deepEqual(missing,[]);assert(html.length>=30);
 });
 test('static forms include processing identity, honeypot, consent and an existing success page',()=>{

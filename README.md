@@ -12,6 +12,8 @@ A fictional enterprise technology company and educational corporate IT demonstra
 
 Upload the unchanged official logo as **`public/images/tvx_logo.png`**. The build preserves that directory. The header shows the company name until the image loads. No logo redesign is included.
 
+The favicon source is **`public/images/terravexor_t_icon.png`** (346 x 275). The original PNG is referenced without altering it. Older Internet Explorer versions may require a separate ICO favicon; actual IE8/IE9 behavior has not been tested.
+
 ## Hosting
 
 Netlify builds the `main` branch using `npm run build` and publishes `public/`. `.netlify/` is excluded from version control. Enable Netlify form detection, then redeploy to register `terravexor-contact` and `terravexor-support`. Submissions go to this project's Forms dashboard; email notifications require a separately configured recipient.
