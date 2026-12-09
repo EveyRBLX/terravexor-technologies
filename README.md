@@ -10,7 +10,7 @@ A fictional enterprise technology company and educational corporate IT demonstra
 
 ## Official logo
 
-Upload the unchanged official logo as **`public/images/TVX_Global_2008.png`**. The build preserves that directory. The header shows the company name until the image loads. No logo redesign is included.
+Upload the unchanged official logo as **`public/images/tvx_logo.png`**. The build preserves that directory. The header shows the company name until the image loads. No logo redesign is included.
 
 ## Hosting
 
