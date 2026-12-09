@@ -1,16 +1,22 @@
 [build]
   command = "npm run build"
-  publish = "public"
+  publish = "dist"
 
 [[redirects]]
-  from = "/downloads"
-  to = "/software-downloads"
+  from = "/news/*"
+  to = "/about/"
   status = 301
   force = true
 
 [[redirects]]
-  from = "/downloads.html"
-  to = "/software-downloads"
+  from = "/downloads/*"
+  to = "/resources/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/kb/*"
+  to = "/resources/"
   status = 301
   force = true
 
@@ -20,27 +26,6 @@
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
     X-Frame-Options = "DENY"
-
-[[headers]]
-  for = "/downloads/*.rtf"
-  [headers.values]
-    Content-Disposition = "attachment"
-    Cache-Control = "public, max-age=3600"
-
-[[headers]]
-  for = "/downloads/*.cmd"
-  [headers.values]
-    Content-Disposition = "attachment"
-
-[[headers]]
-  for = "/downloads/*.csv"
-  [headers.values]
-    Content-Disposition = "attachment"
-
-[[headers]]
-  for = "/downloads/*.txt"
-  [headers.values]
-    Content-Disposition = "attachment"
 
 [[headers]]
   for = "/images/*"

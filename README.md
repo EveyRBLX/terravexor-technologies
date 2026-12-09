@@ -1,31 +1,25 @@
 # Terravexor Technologies
 
-A fictional enterprise technology company and educational corporate IT demonstration, styled after 2008–2010 enterprise websites. Copyright 2026.
+Modern public website for Terravexor Technologies. All five planned software products are explicitly marked in development. The site makes no claims about released capabilities, customers, company history or certifications.
 
 ## Development
 
-`npm run build` generates the public HTML pages, search catalog and downloads. `public/assets.css` and `public/site.js` contain the shared presentation and ES3-compatible enhancements. There are no runtime dependencies.
+Run `npm run build` to generate the static website into `dist/`, then `npm test` to check links, product status, forms and employee access boundaries. Node 22 or later is required. There are no runtime dependencies.
 
-`npm test` checks navigation targets, search data, downloadable assets, static form definitions and legacy JavaScript syntax. Actual Internet Explorer and Vista TLS compatibility must be tested in the user's VM; it is not guaranteed by a modern browser test.
+`modern-build.mjs`, `public/modern.css` and `public/modern.js` contain the current website. Earlier retro source files are not part of the modern deployment.
 
-## Official logo
+## Branding
 
-Upload the unchanged official logo as **`public/images/tvx_logo.png`**. The build preserves that directory. The header shows the company name until the image loads. No logo redesign is included.
+The build copies `public/images/tvx_logo.png` and `public/images/terravexor_t_icon.png` unchanged. Keep these original brand assets in place. The favicon is the original PNG; the logo is not redrawn or recolored.
 
-The favicon source is **`public/images/terravexor_t_icon.png`** (346 x 275). The original PNG is referenced without altering it. Older Internet Explorer versions may require a separate ICO favicon; actual IE8/IE9 behavior has not been tested.
+## Hosting and forms
 
-## Hosting
+Netlify builds the main branch using `npm run build` and publishes only `dist/`. The contact and support forms retain the existing `terravexor-contact` and `terravexor-support` identities and fields. Netlify form detection must remain enabled. Notification recipients are configured in Netlify, not in public source code.
 
-Netlify builds the `main` branch using `npm run build` and publishes `public/`. `.netlify/` is excluded from version control. Enable Netlify form detection, then redeploy to register `terravexor-contact` and `terravexor-support`. Submissions go to this project's Forms dashboard; email notifications require a separately configured recipient.
+## Employee access
 
-## Public/private boundary
+Employee access links to official Microsoft 365, My Apps and Intune Company Portal websites. It does not collect credentials, proxy authentication or expose internal legacy servers. Future authenticated Terravexor products require a separate security design.
 
-The Employee Portal is a public, read-only demonstration with no password fields, authentication, AD, server proxy or private network connection. Do not expose Vista, Server 2008 R2, domain controllers, RDP, SMB or other legacy services to the public internet. A future internal integration needs a separate design and maintained access boundary.
+## Scope
 
-## Photography
-
-`public/images/server-room-2008.jpg`: “HP server racks behind glass - IMG 3670.jpg” by Jemimus, July 5, 2008; Wikimedia Commons, CC BY 2.0. Credit and license links appear on the Legal & Credits page. Displayed with a CSS layout crop.
-
-## Downloads
-
-All Terravexor-branded hardware and service descriptions are fictional. No hardware drivers or firmware binaries are supplied. The downloadable CMD file only displays local network information; it changes no settings and uploads nothing. Documents and templates are real demonstration resources.
+This modern site targets maintained browsers and responsive screen sizes. The former Internet Explorer 8/9 compatibility goal no longer applies. No analytics or advertising scripts are included.
