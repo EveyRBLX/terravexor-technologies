@@ -17,7 +17,7 @@ test('all public navigation targets resolve',()=>{
    if(!fs.existsSync(path.join(root,target)))missing.push(path.relative(root,file)+': '+target);
   }
  }
- assert.deepEqual(missing,[]);assert.equal(html.length,20);
+ assert.deepEqual(missing,[]);assert.equal(html.length,21);
 });
 test('all five unreleased product pages state development status',()=>{
  for(const slug of ['control-center','endpoint','identity','service-desk','connect']){
