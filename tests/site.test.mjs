@@ -14,7 +14,10 @@ test('all downloads are real and the network utility contains no configuration-c
  assert(fs.readFileSync(new URL('downloads/station-s400.rtf',root),'utf8').startsWith('{\\rtf1'));
 });
 test('public portal has no password field or connection to internal authentication',()=>{
- const s=fs.readFileSync(new URL('employee-portal.html',root),'utf8');assert(!/type="password"|ldap:\/\/|rdp:\/\//i.test(s));assert(s.includes('public demonstration'));assert(s.includes('id="portal-demo"'));
+ const s=fs.readFileSync(new URL('employee-portal.html',root),'utf8');assert(!/type="password"|ldap:\/\/|rdp:\/\//i.test(s));assert(s.includes('cannot access private systems'));assert(s.includes('id="portal-demo"'));
+});
+test('fictional-company disclosure appears on About Us without repeated site banners',()=>{
+ for(const file of html){const text=fs.readFileSync(file,'utf8');assert(!text.includes('class="demo-bar"'));if(path.basename(file)==='about.html')assert(text.includes('is a fictional enterprise technology company'));else assert(!/fictional/i.test(text));}
 });
 test('search catalog includes product and knowledge-base pages and is valid as an ES3-style script',()=>{
  const context={};vm.runInNewContext(fs.readFileSync(new URL('search-index.js',root),'utf8'),context);assert.equal(context.TVX_PRODUCTS.length,6);assert(context.TVX_SEARCH_INDEX.some(p=>p.file==='kb/domain-sign-in.html'));assert(context.TVX_SEARCH_INDEX.some(p=>p.file==='products/server-r200.html'));

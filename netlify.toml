@@ -2,6 +2,18 @@
   command = "npm run build"
   publish = "public"
 
+[[redirects]]
+  from = "/downloads"
+  to = "/software-downloads"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/downloads.html"
+  to = "/software-downloads"
+  status = 301
+  force = true
+
 [[headers]]
   for = "/*"
   [headers.values]
