@@ -46,3 +46,15 @@
 .access-entry p{margin-top:18px}
 @keyframes plan-enter{from{opacity:.7;transform:translateY(5px)}to{opacity:1;transform:none}}
 @media(max-width:760px){.plan-grid{grid-template-columns:1fr}}
+
+.home-hero{margin-block:32px 42px;min-height:0;padding:0;gap:0;border:1px solid var(--line);border-radius:22px;overflow:hidden;align-items:stretch;background:var(--soft)}
+.home-hero .hero-copy{display:flex;flex-direction:column;justify-content:center;max-width:none;padding:clamp(26px,5vw,60px);background:#153a5b;color:#fff}
+.home-hero .hero-copy .eyebrow,.home-hero .hero-description,.home-hero .availability{color:#d5eaff}
+.home-hero .hero-copy h1{font-size:clamp(37px,5vw,60px);margin-top:9px}
+.home-hero .hero-copy h1>span{color:#9ed5f5}
+.home-hero .hero-copy .button{background:#fff;color:#153a5b;border-color:#fff}
+.home-hero .hero-copy .button.secondary{background:transparent;color:#fff;border-color:#a9c5db}
+.home-hero .hero-copy .button:hover{background:#e5f1fb;color:#153a5b}
+.home-hero .portfolio-visual{align-self:center;justify-self:center;width:calc(100% - 34px);margin:18px 0;max-width:570px}
+.access-entry>.button{margin:0 10px 10px 0}
+@media(max-width:850px){.home-hero{margin-block:20px 30px}.home-hero .hero-copy{padding:32px 24px}}
