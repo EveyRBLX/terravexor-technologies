@@ -1,5 +1,5 @@
 const email = '<a href="mailto:support@terravexor.com">support@terravexor.com</a>';
-const phone = '<a href="tel:+18883558005">+1 (888) 355-8005</a>';
+const phone = '<a href="tel:+18886086340">+1 (888) 608-6340</a>';
 const contact = `Email ${email} or call ${phone}.`;
 
 export const supportDetails = `<div class="contact-note"><div><h3>Detailed support</h3><p>${contact} Include your workspace name, a description of the issue, and when it happened.</p></div></div>`;
