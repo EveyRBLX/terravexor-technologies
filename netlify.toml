@@ -34,6 +34,6 @@
 
 [[redirects]]
   from = "/sign-in/"
-  to = "https://admin.terravexor.com/workspace.html"
+  to = "https://admin.terravexor.com/workspaces"
   status = 302
   force = true
