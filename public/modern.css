@@ -395,3 +395,6 @@ footer{border-top:1px solid var(--line);background:var(--softer)}
  *,*::before,*::after{animation:none!important;transition:none!important}
  .reveal.is-observed:not(:focus-within){opacity:1;transform:none}
 }
+
+.trust-logo{display:block;max-width:100%}
+.trust-logo img{display:block;width:148px;max-width:100%;height:auto}

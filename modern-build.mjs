@@ -6,7 +6,7 @@ const root=path.dirname(fileURLToPath(import.meta.url)),out=path.join(root,'dist
 if(path.dirname(out)!==root||path.basename(out)!=='dist')throw Error('Invalid output path');
 fs.rmSync(out,{recursive:true,force:true});fs.mkdirSync(out,{recursive:true});fs.mkdirSync(path.join(out,'images'));
 for(const file of ['tvx_logo.png','terravexor_t_icon.png','tvx_logo_white.png','terravexor_t_icon_white.png']){const source=path.join(root,'public/images',file);if(fs.existsSync(source))fs.copyFileSync(source,path.join(out,'images',file));}
-for(const file of ['og-image.png','images/control-center-screenshot.png']){
+for(const file of ['og-image.png','images/control-center-screenshot.png','images/microsoft-intune.png','images/microsoft-intune-white.png']){
  const source=path.join(root,'public',file);
  if(fs.existsSync(source))fs.copyFileSync(source,path.join(out,file));
 }
@@ -51,9 +51,16 @@ function page(route,title,description,body,active=''){
 }
 const intro=(eyebrow,title,description,extra='')=>'<section class="page-intro container"><p class="eyebrow">'+eyebrow+'</p><h1>'+title+'</h1><p class="intro-copy">'+description+'</p>'+extra+'</section>';
 const cta=(title='Let’s talk about what your IT team needs.',desc='Share your priorities and help shape the direction of Terravexor’s products.')=>'<section class="cta-section container reveal"><div><p class="eyebrow">Start a conversation</p><h2>'+title+'</h2><p>'+desc+'</p></div>'+button('/contact/','Talk to Terravexor')+'</section>';
+const intuneLight='images/microsoft-intune.png';
+const intuneDark='images/microsoft-intune-white.png';
+const hasImage=file=>fs.existsSync(path.join(root,'public',file));
+const intuneLogo=hasImage(intuneLight)
+ ? '<picture class="trust-logo">'+(hasImage(intuneDark)?'<source media="(prefers-color-scheme: dark)" srcset="/'+intuneDark+'">':'')+'<img src="/'+intuneLight+'" alt="Microsoft Intune" width="148"></picture>'
+ : '<strong>Microsoft Intune</strong>';
+
 page('/','Control Center early access','Explore Terravexor Control Center, one console for devices, users and support.',
  '<section class="home-hero"><div class="container hero"><div class="hero-copy"><p class="hero-badge"><i></i>Control Center is now in early access</p><h1>One console for your devices, users and support.</h1><p class="hero-description">Control Center brings device, identity and policy data from the tools you already use into one clear view, so your team can act faster without jumping between consoles. Starting with Microsoft Intune.</p><div class="button-row">'+button('/plans/','Request early access')+button('/evaluate/','See how it works',true)+'</div><p class="availability">'+icon('lock')+'Read-only access to start. No device wipe, deletion or policy changes.</p></div>'+screenshot+'</div></section>'+
- '<section class="trust-strip"><div class="container"><span>Works with</span><strong>Microsoft Intune</strong><span class="trust-more">More integrations in development</span></div></section>'+
+ '<section class="trust-strip"><div class="container"><span>Works with</span>'+intuneLogo+'<span class="trust-more">More integrations in development</span></div></section>'+
  '<section class="section container"><div class="section-heading center"><p class="eyebrow">What’s in early access</p><h2>See your fleet before you act.</h2><p>Control Center gives your IT team one organized place for device, app and policy information, starting with Microsoft Intune. Each capability is labelled with where it stands today.</p></div><div class="feature-grid">'+[
  ['users','Workspaces for your team','Preview','Sign in with an email code, create an organization and invite colleagues by verified email.'],
  ['endpoint','Device inventory','Preview','Managed devices, operating systems and last sync in one list.'],
