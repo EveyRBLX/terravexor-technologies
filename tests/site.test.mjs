@@ -17,13 +17,29 @@ test('all public navigation targets resolve',()=>{
    if(!fs.existsSync(path.join(root,target)))missing.push(path.relative(root,file)+': '+target);
   }
  }
- assert.deepEqual(missing,[]);assert.equal(html.length,21);
+ assert.deepEqual(missing,[]);assert.equal(html.length,22);
 });
-test('all five unreleased product pages state development status',()=>{
- for(const slug of ['control-center','endpoint','identity','service-desk','connect']){
-  const body=read('products/'+slug);assert(body.includes('In development'));
-  assert(body.includes('not currently available for production deployment'));
+test('Control Center and roadmap pages state the correct availability',()=>{
+ assert.match(read('products/control-center'), /class="status"><i><\/i> Early access/);
+ for(const slug of ['endpoint','identity','service-desk','connect']){
+  assert.match(read('products/'+slug), /class="status"><i><\/i> Planned/);
  }
+ assert.doesNotMatch(read('products'), /In development/);
+});
+test('page templates publish sharing metadata on every generated page',()=>{
+ for(const file of html){
+  const body=fs.readFileSync(file,'utf8');
+  for(const field of ['title','description','image','url'])assert(body.includes('property="og:'+field+'"'),file);
+  assert(body.includes('name="twitter:card" content="summary_large_image"'),file);
+ }
+});
+test('early access pages use the expected pricing, evaluation copy and hero',()=>{
+ const home=read('');
+ assert.match(home, /class="hero-copy"/);
+ assert.doesNotMatch(home, /class="hero-copy reveal"|portfolio-visual/);
+ assert(read('plans').includes('or $1.67/device/mo billed yearly ($20/yr, save 17%)'));
+ assert.doesNotMatch(read('evaluate'), /Supabase|PostgreSQL|Internal pilot/);
+ assert.match(read('evaluate'), /delegated read permissions for Microsoft Graph/);
 });
 test('contact and support forms retain Netlify processing, consent and success routing',()=>{
  for(const name of ['contact','support']){
