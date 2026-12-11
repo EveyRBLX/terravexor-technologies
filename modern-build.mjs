@@ -6,7 +6,7 @@ const root=path.dirname(fileURLToPath(import.meta.url)),out=path.join(root,'dist
 if(path.dirname(out)!==root||path.basename(out)!=='dist')throw Error('Invalid output path');
 fs.rmSync(out,{recursive:true,force:true});fs.mkdirSync(out,{recursive:true});fs.mkdirSync(path.join(out,'images'));
 for(const file of ['tvx_logo.png','terravexor_t_icon.png','tvx_logo_white.png','terravexor_t_icon_white.png']){const source=path.join(root,'public/images',file);if(fs.existsSync(source))fs.copyFileSync(source,path.join(out,'images',file));}
-for(const file of ['og-image.png','images/control-center-screenshot.png','images/microsoft-intune.png','images/microsoft-intune-white.png']){
+for(const file of ['og-image.png','images/control-center-screenshot.png','images/microsoft_intune.png','images/microsoft_intune_white.png']){
  const source=path.join(root,'public',file);
  if(fs.existsSync(source))fs.copyFileSync(source,path.join(out,file));
 }
@@ -51,8 +51,8 @@ function page(route,title,description,body,active=''){
 }
 const intro=(eyebrow,title,description,extra='')=>'<section class="page-intro container"><p class="eyebrow">'+eyebrow+'</p><h1>'+title+'</h1><p class="intro-copy">'+description+'</p>'+extra+'</section>';
 const cta=(title='Let’s talk about what your IT team needs.',desc='Share your priorities and help shape the direction of Terravexor’s products.')=>'<section class="cta-section container reveal"><div><p class="eyebrow">Start a conversation</p><h2>'+title+'</h2><p>'+desc+'</p></div>'+button('/contact/','Talk to Terravexor')+'</section>';
-const intuneLight='images/microsoft-intune.png';
-const intuneDark='images/microsoft-intune-white.png';
+const intuneLight='images/microsoft_intune.png';
+const intuneDark='images/microsoft_intune_white.png';
 const hasImage=file=>fs.existsSync(path.join(root,'public',file));
 const intuneLogo=hasImage(intuneLight)
  ? '<picture class="trust-logo">'+(hasImage(intuneDark)?'<source media="(prefers-color-scheme: dark)" srcset="/'+intuneDark+'">':'')+'<img src="/'+intuneLight+'" alt="Microsoft Intune" width="148"></picture>'
