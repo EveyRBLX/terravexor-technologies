@@ -59,15 +59,15 @@ const intuneLogo=hasImage(intuneLight)
  : '<strong>Microsoft Intune</strong>';
 
 page('/','Control Center early access','Explore Terravexor Control Center, one console for devices, users and support.',
- '<section class="home-hero"><div class="container hero"><div class="hero-copy"><p class="hero-badge"><i></i>Control Center is now in early access</p><h1>One console for your devices, users and support.</h1><p class="hero-description">Control Center brings device, identity and policy data from the tools you already use into one clear view, so your team can act faster without jumping between consoles. Starting with Microsoft Intune.</p><div class="button-row">'+button('/plans/','Request early access')+button('/evaluate/','See how it works',true)+'</div><p class="availability">'+icon('lock')+'Read-only access to start. No device wipe, deletion or policy changes.</p></div>'+screenshot+'</div></section>'+
+ '<section class="home-hero"><div class="container hero"><div class="hero-copy"><p class="hero-badge"><i></i>Control Center is now in early access</p><h1>One console for your devices, users and support.</h1><p class="hero-description">Control Center brings device, identity and policy data from the tools you already use into one clear view, so your team can act faster without jumping between consoles. Start with the Microsoft Intune preview. Google Workspace and Terravexor MDM are planned.</p><div class="button-row">'+button('/plans/','Request early access')+button('/evaluate/','See how it works',true)+'</div><p class="availability">'+icon('lock')+'Read-only access to start. No device wipe, deletion or policy changes.</p></div>'+screenshot+'</div></section>'+
  '<section class="trust-strip"><div class="container"><span>Works with</span>'+intuneLogo+'<span class="trust-more">Planned: Google Workspace and Terravexor MDM</span></div></section>'+
- '<section class="section container"><div class="section-heading center"><p class="eyebrow">What’s in early access</p><h2>See your fleet before you act.</h2><p>Control Center gives your IT team one organized place for device, app and policy information, starting with Microsoft Intune. Each capability is labelled with where it stands today.</p></div><div class="feature-grid">'+[
+ '<section class="section container"><div class="section-heading center"><p class="eyebrow">What’s in early access</p><h2>See your fleet before you act.</h2><p>Control Center gives your IT team one organized place for device, app and policy information, with a read-only Microsoft Intune preview today. Google Workspace integration and Terravexor MDM are on the roadmap.</p></div><div class="feature-grid">'+[
  ['users','Workspaces for your team','Preview','Sign in with an email code, create an organization and invite colleagues by verified email.'],
  ['endpoint','Device inventory','Preview','Managed devices, operating systems and last sync in one list.'],
  ['layers','Apps and policies','Preview','Read managed apps and configuration policies through delegated Microsoft Graph permissions.'],
  ['eye','Read-only by design','Principle','No device wipe, deletion or policy edits. Control Center reads; it doesn’t change your devices.'],
  ['plug','Your own Intune tenant','Planned','Connect your organization’s tenant, verify domains and configure organization sign-in.'],
- ['grid','Native Terravexor Endpoint','Planned','Enroll Windows devices directly with the Terravexor agent, without requiring Intune.']
+ ['grid','Google Workspace and Terravexor MDM','Planned','Bring in Google-managed ChromeOS inventory or enroll devices directly with Terravexor’s own management platform.']
  ].map(([ic,title,state,description])=>'<article class="feature reveal"><div class="feature-top"><span class="feature-icon">'+icon(ic)+'</span><span class="tag'+(state==='Planned'?' planned':'')+'">'+state+'</span></div><h3>'+title+'</h3><p>'+description+'</p></article>').join('')+'</div></section>'+
  '<section class="steps-section"><div class="container"><div class="section-heading"><div><p class="eyebrow">Get started</p><h2>Try it with a small pilot.</h2></div>'+link('/evaluate/','Read the evaluation guide')+'</div><ol class="steps">'+[
  ['Request early access','Tell us about your fleet size, operating systems and what you want to evaluate.'],
@@ -117,7 +117,8 @@ const evaluationRows=[
  ['Workspaces','Preview','Email-code or password sign-in, profiles, organization setup and email-bound invitation links.'],
  ['Device inventory','Preview','Tested on internal environments.'],
  ['Customer Intune and SSO','Planned','Connect your own tenant, verify domains, and configure organization sign-in.'],
- ['Native enrollment and billing','Planned','Enroll directly with Terravexor Endpoint and manage a paid subscription.']
+ ['Google Workspace','Planned','View inventory for ChromeOS devices managed by your organization.'],
+ ['Terravexor MDM','Planned','Enroll and manage devices directly with Terravexor. The Windows Endpoint agent is currently a pilot.']
 ];
 const evaluateBody=intro('Control Center evaluation','See what you can evaluate today.','Review the current preview, understand the Microsoft access it uses, and decide whether it fits your rollout.')+
  '<section class="container evaluate-section"><h2>What’s available</h2><div class="evaluation-table"><table><thead><tr><th scope="col">Capability</th><th scope="col">Status</th><th scope="col">Scope</th></tr></thead><tbody>'+evaluationRows.map(([name,state,scope])=>'<tr><th scope="row">'+name+'</th><td><strong>'+state+'</strong></td><td>'+scope+'</td></tr>').join('')+'</tbody></table></div>'+
