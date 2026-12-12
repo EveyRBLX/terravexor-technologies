@@ -7,7 +7,7 @@ export function pageBody(file,body,inner){
  return body;
 }
 export function publicCopy(html){
- let s=html.replace('</head>','<link rel="icon" type="image/png" href="/images/terravexor_t_icon.png"></head>').replace(/<div class="demo-bar">[\s\S]*?<\/div>/g,'')
+ let s=html.replace('</head>','<link rel="icon" type="image/png" sizes="64x64" href="/images/terravexor_favicon.png"></head>').replace(/<div class="demo-bar">[\s\S]*?<\/div>/g,'')
  .replace(/<(div|p) class="notice">[\s\S]*?<\/\1>/g,'');
  const changes=[
  ['I understand this is a fictional-company demonstration and agree to this message being stored by the site owner through Netlify Forms.','I agree to this message being stored by the site owner through Netlify Forms.'],
