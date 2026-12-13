@@ -19,9 +19,10 @@ test('all public navigation targets resolve',()=>{
  }
  assert.deepEqual(missing,[]);assert.equal(html.length,22);
 });
-test('Control Center and roadmap pages state the correct availability',()=>{
- assert.match(read('products/control-center'), /class="status"><i><\/i> Early access/);
- for(const slug of ['endpoint','identity','service-desk','connect']){
+test('Control Center, Endpoint and roadmap pages state the correct availability',()=>{
+ for(const slug of ['control-center','endpoint'])assert.match(read('products/'+slug), /class="status"><i><\/i> Early access/);
+ assert.match(read('products/endpoint'), /terravexor-endpoint-releases\/releases\/latest/);
+ for(const slug of ['identity','service-desk','connect']){
   assert.match(read('products/'+slug), /class="status"><i><\/i> Planned/);
  }
  assert.doesNotMatch(read('products'), /In development/);
