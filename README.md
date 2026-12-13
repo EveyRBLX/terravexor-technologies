@@ -1,6 +1,6 @@
 # Terravexor Technologies
 
-Modern public website for Terravexor Technologies. Control Center is marked as early access and the other four products as planned. Home page capabilities carry Preview or Planned labels that match the evaluation page. The site makes no claims about customers, company history or certifications, and the home page console is an illustration with sample data, labelled as such.
+Modern public website for Terravexor Technologies. Control Center and Endpoint are marked as early access and the other three products as planned. The Endpoint page links to the latest signed Windows release in the public EveyRBLX/terravexor-endpoint-releases repo. Home page capabilities carry Preview or Planned labels that match the evaluation page. The site makes no claims about customers, company history or certifications, and the home page console is an illustration with sample data, labelled as such.
 
 ## Development
 
