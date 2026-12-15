@@ -27,10 +27,19 @@ test('Control Center, Endpoint and roadmap pages state the correct availability'
  }
  assert.doesNotMatch(read('products'), /In development/);
 });
-test('page templates publish sharing metadata on every generated page',()=>{
+test('every page shares the published device image',()=>{
+ const image='images/terravexor-devices.png';
+ const png=fs.readFileSync(path.join(root,image));
+ assert.deepEqual(fs.readFileSync(path.join(root,'og-image.png')),png);
+ assert.equal(png.toString('hex',0,8),'89504e470d0a1a0a');
  for(const file of html){
   const body=fs.readFileSync(file,'utf8');
   for(const field of ['title','description','image','url'])assert(body.includes('property="og:'+field+'"'),file);
+  const url='https://terravexor.com/'+image;
+  assert(body.includes('property="og:image" content="'+url+'"'),file);
+  assert(body.includes('name="twitter:image" content="'+url+'"'),file);
+  assert(body.includes('property="og:image:width" content="'+png.readUInt32BE(16)+'"'),file);
+  assert(body.includes('property="og:image:height" content="'+png.readUInt32BE(20)+'"'),file);
   assert(body.includes('name="twitter:card" content="summary_large_image"'),file);
  }
 });
