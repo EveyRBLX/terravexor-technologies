@@ -37,6 +37,9 @@ test('page templates publish sharing metadata on every generated page',()=>{
 test('early access pages use the expected pricing, evaluation copy and hero',()=>{
  const home=read('');
  assert.match(home, /class="hero-copy"/);
+ assert(home.includes('class="hero-devices" src="/images/terravexor-devices.png"'));
+ assert.deepEqual(fs.readFileSync(path.join(root,'images/terravexor-devices.png')),
+  fs.readFileSync(path.join(root,'../public/images/terravexor-devices.png')));
  assert.doesNotMatch(home, /class="hero-copy reveal"|portfolio-visual/);
  assert(read('plans').includes('or $1.67/device/mo billed yearly ($20/yr, save 17%)'));
  assert.doesNotMatch(read('evaluate'), /Supabase|PostgreSQL|Internal pilot/);

@@ -6,7 +6,8 @@ const root=path.dirname(fileURLToPath(import.meta.url)),out=path.join(root,'dist
 if(path.dirname(out)!==root||path.basename(out)!=='dist')throw Error('Invalid output path');
 fs.rmSync(out,{recursive:true,force:true});fs.mkdirSync(out,{recursive:true});fs.mkdirSync(path.join(out,'images'));
 for(const file of ['tvx_logo.png','terravexor_t_icon.png','tvx_logo_white.png','terravexor_t_icon_white.png','terravexor_favicon.png']){const source=path.join(root,'public/images',file);if(fs.existsSync(source))fs.copyFileSync(source,path.join(out,'images',file));}
-for(const file of ['og-image.png','images/control-center-screenshot.png','images/microsoft_intune.png','images/microsoft_intune_white.png']){
+const devicesPath='images/terravexor-devices.png';
+for(const file of [devicesPath,'og-image.png','images/control-center-screenshot.png','images/microsoft_intune.png','images/microsoft_intune_white.png']){
  const source=path.join(root,'public',file);
  if(fs.existsSync(source))fs.copyFileSync(source,path.join(out,file));
 }
@@ -33,7 +34,9 @@ const productCard=p=>{
 };
 const portfolioCards=()=>'<div class="featured-grid">'+products.filter(isEarlyAccess).map(productCard).join('')+'</div><h2 class="roadmap-heading">On the roadmap</h2><div class="product-grid roadmap-grid">'+products.filter(p=>!isEarlyAccess(p)).map(productCard).join('')+'</div>';
 const screenshotPath='images/control-center-screenshot.png';
-const screenshot='<figure class="product-window" aria-label="Control Center screenshot"><div class="product-window-bar"><span aria-hidden="true"></span> Terravexor Control Center</div>'+
+const heroVisual=fs.existsSync(path.join(root,'public',devicesPath))
+ ?'<img class="hero-devices" src="/'+devicesPath+'" width="2800" height="1867" alt="Terravexor homepage on a phone, desktop and laptop" fetchpriority="high">'
+ :'<figure class="product-window" aria-label="Control Center screenshot"><div class="product-window-bar"><span aria-hidden="true"></span> Terravexor Control Center</div>'+
  (fs.existsSync(path.join(root,'public',screenshotPath))
   ?'<img src="/'+screenshotPath+'" alt="Terravexor Control Center console" fetchpriority="high">'
   :consolePreview())+'</figure>';
@@ -61,7 +64,7 @@ const intuneLogo=hasImage(intuneLight)
  : '<strong>Microsoft Intune</strong>';
 
 page('/','Control Center early access','Explore Terravexor Control Center, one console for devices, users and support.',
- '<section class="home-hero"><div class="container hero"><div class="hero-copy"><p class="hero-badge"><i></i>New: Terravexor Endpoint for Windows is in early access</p><h1>One console for your devices, users and support.</h1><p class="hero-description">Control Center brings device, identity and policy data from the tools you already use into one clear view, so your team can act faster without jumping between consoles. Start with the Microsoft Intune preview, or manage Windows PCs directly with Terravexor Endpoint. Google Workspace is planned.</p><div class="button-row">'+button('/plans/','Request early access')+button('#overview','Watch the 30-second film',true)+'</div><p class="availability">'+icon('lock')+'Read-only access to start. No device wipe, deletion or policy changes.</p></div>'+screenshot+'</div></section>'+
+ '<section class="home-hero"><div class="container hero"><div class="hero-copy"><p class="hero-badge"><i></i>New: Terravexor Endpoint for Windows is in early access</p><h1>One console for your devices, users and support.</h1><p class="hero-description">Control Center brings device, identity and policy data from the tools you already use into one clear view, so your team can act faster without jumping between consoles. Start with the Microsoft Intune preview, or manage Windows PCs directly with Terravexor Endpoint. Google Workspace is planned.</p><div class="button-row">'+button('/plans/','Request early access')+button('#overview','Watch the 30-second film',true)+'</div><p class="availability">'+icon('lock')+'Read-only access to start. No device wipe, deletion or policy changes.</p></div>'+heroVisual+'</div></section>'+
  '<section class="trust-strip"><div class="container"><span>Works with</span>'+intuneLogo+'<span class="trust-more">Also: Terravexor Endpoint for Windows. Planned: Google Workspace</span></div></section>'+
  '<section class="section container film-section" id="overview" aria-labelledby="film-title"><div class="film-layout"><figure class="film-player"><video controls playsinline preload="none" poster="/media/terravexor-film-poster.jpg" width="1920" height="1080" aria-label="Introducing Terravexor Control Center, a 30-second promotional film" aria-describedby="film-description film-note"><source src="/media/terravexor-control-center.mp4" type="video/mp4">Your browser does not support embedded video. <a href="/media/terravexor-control-center.mp4">Watch the Terravexor film</a>.</video><figcaption id="film-note">30 seconds · Music and on-screen text · Product illustration with sample data</figcaption></figure><div class="film-copy"><p class="eyebrow">Introducing Control Center</p><h2 id="film-title">A clearer view<br> starts here.</h2><p id="film-description">See the direction behind Terravexor Control Center: devices and people in focus, with device inventory, compliance and last-sync details in the read-only Microsoft Intune preview.</p><div class="button-row">'+button('/plans/','Request early access')+'</div>'+link('/evaluate/','Explore the current preview')+'</div></div></section>'+
  '<section class="section container"><div class="section-heading center"><p class="eyebrow">What’s in early access</p><h2>See your fleet before you act.</h2><p>Control Center gives your IT team one organized place for device, app and policy information, with a read-only Microsoft Intune preview and Terravexor Endpoint for Windows today. Google Workspace integration is on the roadmap.</p></div><div class="feature-grid">'+[
