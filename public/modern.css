@@ -439,3 +439,4 @@ footer{border-top:1px solid var(--line);background:var(--softer)}
 @media (min-width:901px) and (max-width:1180px){.nav-wrap{gap:16px}#primary-nav{gap:0}#primary-nav>a,.products-toggle{padding:8px 8px;font-size:.875rem}.nav-contact{margin-left:4px;padding:8px 12px!important}.brand img{width:140px}}
 @media (min-width:901px) and (max-width:1180px){.brand{flex-shrink:0}}
 @media (min-width:901px) and (max-width:1000px){.nav-contact .icon{display:none}#primary-nav>a,.products-toggle{padding:8px 6px;font-size:.8125rem}.brand img{width:120px}}
+.career-card.is-closed{display:none}
