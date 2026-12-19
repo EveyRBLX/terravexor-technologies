@@ -93,3 +93,10 @@ test('editor uses only the allowlisted marketing pages',()=>{
  assert(read('').includes('/site-copy.js'));
  assert(!read('plans').includes('/site-copy.js'));
 });
+
+test('button and small label edits preserve links and arrows',()=>{
+ const home=read('');
+ assert.match(home,/<a class="button" href="\/plans\/"><span data-copy="btn-[^"]+">[^<]+<\/span><svg/);
+ assert.match(home,/class="hero-badge"><i><\/i><span data-copy="note-/);
+ assert.match(home,/class="availability"><svg.*?<\/svg><span data-copy="note-/);
+});

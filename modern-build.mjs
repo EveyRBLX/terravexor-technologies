@@ -68,14 +68,20 @@ function editableBody(body,key){
  };
  const imagePattern=/<img\b[^>]*?src="\/images\/(?:control-center-screenshot|terravexor-devices)\.png"[^>]*>/gi;
  if(key==="home")body=body.replace('<figure class="product-window"','<img class="custom-hero" data-copy="img-hero" alt="Terravexor Control Center" hidden><figure class="product-window"');
- const marked=body.replace(/<(h[1-3]|p)([^>]*)>([^<>]+)<\/\1>/gi,(all,tag,attrs,copy)=>{
+ const core=body.replace(/<(h[1-3]|p)([^>]*)>([^<>]+)<\/\1>/gi,(all,tag,attrs,copy)=>{
   if(!copy.trim()||attrs.includes('eyebrow')||attrs.includes('status')||attrs.includes('price'))return all;
   return '<'+tag+attrs+' data-copy="'+identify(tag,all)+'">'+copy+'</'+tag+'>';
  }).replace(imagePattern,all=>all.replace('<img ','<img data-copy="'+identify('img',all)+'" '));
+ // Keep original field IDs stable. Only replace label text, never link targets or icons.
+ const label=(kind,all,copy)=>'<span data-copy="'+identify(kind,all)+'">'+copy+'</span>';
+ const marked=core.replace(/(<a\b[^>]*>)([^<>]+)(?=<svg\b|<\/a>)/gi,(all,open,copy)=>
+  copy.trim()&&!open.includes('/media/')?open+label('btn',all,copy):all)
+ .replace(/(<p class="(?:hero-badge|availability)">(?:<i><\/i>|<svg\b[^>]*>.*?<\/svg>)?|<p class="eyebrow">|<figcaption\b[^>]*>)([^<>]+)(?=<\/(?:p|figcaption)>)/gi,
+  (all,open,copy)=>copy.trim()?open+label('note',all,copy):all);
  fs.writeFileSync(path.join(out,'editor',key+'.json'),JSON.stringify({body:marked}));
  const fields=published[key]||{};
  const withHero=key==='home'&&/^data:image\/(jpeg|png|webp);base64,[a-zA-Z0-9+/=]+$/.test(fields['img-hero'])?marked.replace('alt="Terravexor Control Center" hidden>', 'alt="Terravexor Control Center" src="'+fields['img-hero']+'">'):marked;
- return withHero.replace(/(<(?:h[1-3]|p)\b[^>]* data-copy="([^"]+)">)([^<>]+)/g,(all,open,id)=>typeof fields[id]==='string'?open+escape(fields[id]):all)
+ return withHero.replace(/(<(?:h[1-3]|p|span)\b[^>]* data-copy="([^"]+)">)([^<>]+)/g,(all,open,id)=>typeof fields[id]==='string'?open+escape(fields[id]):all)
  .replace(/<img data-copy="([^"]+)"[^>]*>/g,(all,id)=>/^data:image\/(jpeg|png|webp);base64,[a-zA-Z0-9+/=]+$/.test(fields[id])?all.replace(/src="[^"]+"/,'src="'+fields[id]+'"'):all);
 }
 fs.copyFileSync(path.join(root,'public/site-copy.js'),path.join(out,'site-copy.js'));
