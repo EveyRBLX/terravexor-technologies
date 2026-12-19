@@ -51,7 +51,7 @@ test('early access pages use the expected pricing, evaluation copy and hero',()=
  assert.deepEqual(fs.readFileSync(path.join(root,'images/terravexor-devices.png')),
   fs.readFileSync(path.join(root,'../public/images/terravexor-devices.png')));
  assert.doesNotMatch(home, /class="hero-copy reveal"|portfolio-visual/);
- assert(read('plans').includes('or $1.67/device/mo billed yearly ($20/yr, save 17%)'));
+ assert(read('plans').includes('or $7 per device / month billed annually ($84 upfront, save 22%)'));
  assert.doesNotMatch(read('evaluate'), /Supabase|PostgreSQL|Internal pilot/);
  assert.match(read('evaluate'), /delegated read permissions for Microsoft Graph/);
 });
@@ -81,4 +81,15 @@ test('publish the original root favicon and retain the larger PNG',()=>{
  const home=read('');
  assert.ok(home.includes('sizes="32x32" href="/favicon.ico"'));
  assert.ok(home.includes('sizes="64x64" href="/images/terravexor_favicon.png"'));
+});
+
+test('editor uses only the allowlisted marketing pages',()=>{
+ const keys=fs.readdirSync(path.join(root,'editor'));
+ assert.equal(keys.length,9);
+ assert(!keys.includes('plans.json'));
+ const preview=JSON.parse(fs.readFileSync(path.join(root,'editor','home.json'),'utf8'));
+ assert.match(preview.body,/data-copy="img-hero"/);
+ assert.match(preview.body,/data-copy="h1-/);
+ assert(read('').includes('/site-copy.js'));
+ assert(!read('plans').includes('/site-copy.js'));
 });

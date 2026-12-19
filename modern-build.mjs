@@ -54,7 +54,34 @@ function consolePreview(){
  return '<div class="cp" aria-hidden="true"><div class="cp-rail">'+['Overview','Devices','Applications','Policies','Users'].map((n,i)=>'<span'+(i===1?' class="on"':'')+'>'+n+'</span>').join('')+'</div><div class="cp-main"><div class="cp-head"><b>Devices</b><span class="cp-chip">Synced from Microsoft Intune</span></div><div class="cp-stats"><div><small>Managed</small><b>248</b></div><div><small>Compliant</small><b>231</b></div><div><small>Needs attention</small><b class="warn">17</b></div></div><div class="cp-table"><div class="cp-row cp-th"><span>Device</span><span>Operating system</span><span>Compliance</span><span>Last sync</span></div>'+rows.map(r=>'<div class="cp-row"><span>'+r[0]+'</span><span>'+r[1]+'</span><span><i class="dot '+r[2]+'"></i>'+r[3]+'</span><span>'+r[4]+'</span></div>').join('')+'</div></div></div><p class="cp-caption">Illustration with sample data</p>';
 }
 const sitemap=[];
+// Source copy and layout remain in Git. Only tagged content accepts approved overrides.
+const pageKeys={'/':'home','/about/':'about','/products/':'products','/solutions/':'solutions','/resources/':'resources','/products/control-center/':'control-center','/products/endpoint/':'endpoint','/careers/':'careers','/evaluate/':'evaluate'};
+fs.mkdirSync(path.join(out,'editor'));
+const liveUrl='https://admin.terravexor.com/api/public-copy';
+const published=process.env.CONTEXT==='production'?await fetch(liveUrl,{signal:AbortSignal.timeout(4500)}).then(r=>r.ok?r.json():{}).catch(()=>({})):{};
+function editableBody(body,key){
+ const ids=new Set();
+ const identify=(tag,original)=>{
+  let id=tag+'-'+createHash('sha256').update(original).digest('hex').slice(0,14);
+  while(ids.has(id))id+='x';
+  ids.add(id);return id;
+ };
+ const imagePattern=/<img\b[^>]*?src="\/images\/(?:control-center-screenshot|terravexor-devices)\.png"[^>]*>/gi;
+ if(key==="home")body=body.replace('<figure class="product-window"','<img class="custom-hero" data-copy="img-hero" alt="Terravexor Control Center" hidden><figure class="product-window"');
+ const marked=body.replace(/<(h[1-3]|p)([^>]*)>([^<>]+)<\/\1>/gi,(all,tag,attrs,copy)=>{
+  if(!copy.trim()||attrs.includes('eyebrow')||attrs.includes('status')||attrs.includes('price'))return all;
+  return '<'+tag+attrs+' data-copy="'+identify(tag,all)+'">'+copy+'</'+tag+'>';
+ }).replace(imagePattern,all=>all.replace('<img ','<img data-copy="'+identify('img',all)+'" '));
+ fs.writeFileSync(path.join(out,'editor',key+'.json'),JSON.stringify({body:marked}));
+ const fields=published[key]||{};
+ const withHero=key==='home'&&/^data:image\/(jpeg|png|webp);base64,[a-zA-Z0-9+/=]+$/.test(fields['img-hero'])?marked.replace('alt="Terravexor Control Center" hidden>', 'alt="Terravexor Control Center" src="'+fields['img-hero']+'">'):marked;
+ return withHero.replace(/(<(?:h[1-3]|p)\b[^>]* data-copy="([^"]+)">)([^<>]+)/g,(all,open,id)=>typeof fields[id]==='string'?open+escape(fields[id]):all)
+ .replace(/<img data-copy="([^"]+)"[^>]*>/g,(all,id)=>/^data:image\/(jpeg|png|webp);base64,[a-zA-Z0-9+/=]+$/.test(fields[id])?all.replace(/src="[^"]+"/,'src="'+fields[id]+'"'):all);
+}
+fs.copyFileSync(path.join(root,'public/site-copy.js'),path.join(out,'site-copy.js'));
 function page(route,title,description,body,active=''){
+ const editKey=pageKeys[route];
+ if(editKey)body=editableBody(body,editKey)+'<script defer src="/site-copy.js" data-page="'+editKey+'"></script>';
  const canonical='https://terravexor.com'+route;
  const pageTitle=route==='/' ? escape(title) : escape(title)+' | Terravexor Technologies';
  const preview='https://terravexor.com/'+devicesPath;

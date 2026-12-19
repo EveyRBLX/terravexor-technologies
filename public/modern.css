@@ -440,3 +440,5 @@ footer{border-top:1px solid var(--line);background:var(--softer)}
 @media (min-width:901px) and (max-width:1180px){.brand{flex-shrink:0}}
 @media (min-width:901px) and (max-width:1000px){.nav-contact .icon{display:none}#primary-nav>a,.products-toggle{padding:8px 6px;font-size:.8125rem}.brand img{width:120px}}
 .career-card.is-closed{display:none}
+
+.custom-hero{width:100%;height:auto;border-radius:16px}.custom-hero[hidden],.custom-hero:not([hidden])+.product-window{display:none}
