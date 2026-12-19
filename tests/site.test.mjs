@@ -73,3 +73,12 @@ test('published pages have no fictional history or obsolete hardware claims',()=
  for(const file of html){const body=fs.readFileSync(file,'utf8');assert(!/fictional|Station S400|Server R200|2008.2010|\uFFFD/.test(body),file);}
  assert(!fs.existsSync(path.join(root,'downloads')));assert(!fs.existsSync(path.join(root,'news')));
 });
+
+test('publish the original root favicon and retain the larger PNG',()=>{
+ const ico=fs.readFileSync(path.join(root,'favicon.ico'));
+ assert.deepEqual(ico,fs.readFileSync(new URL('../public/favicon.ico',import.meta.url)));
+ assert.equal(ico.readUInt16LE(2),1);
+ const home=read('');
+ assert.ok(home.includes('sizes="32x32" href="/favicon.ico"'));
+ assert.ok(home.includes('sizes="64x64" href="/images/terravexor_favicon.png"'));
+});
