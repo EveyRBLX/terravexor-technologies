@@ -421,3 +421,21 @@ footer{border-top:1px solid var(--line);background:var(--softer)}
 .film-copy .button-row{margin-bottom:18px}
 @media(max-width:1080px){.film-layout{gap:32px;grid-template-columns:minmax(0,1.4fr) minmax(260px,1fr)}}
 @media(max-width:900px){.film-layout{grid-template-columns:1fr;gap:30px}.film-copy{max-width:640px}.film-copy h2 br{display:none}}
+
+/* Careers */
+.hiring-tag{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-size:.6875rem;font-weight:600;vertical-align:1px}
+.careers-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.career-card{position:relative;display:flex;flex-direction:column;gap:6px;padding:22px 24px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);transition:border-color .15s,box-shadow .15s,transform .15s}
+.career-card:hover{border-color:var(--line-strong);box-shadow:var(--shadow);transform:translateY(-2px)}
+.career-card h3{margin:0;padding-right:28px}
+.career-card .career-meta{font-size:.875rem;color:var(--muted)}
+.career-card .icon{position:absolute;right:22px;top:24px;width:18px;height:18px;color:var(--accent)}
+.careers-note{margin-top:24px;color:var(--muted)}
+.careers-note a{color:var(--accent);font-weight:600}
+.hiring-panel{display:flex;justify-content:space-between;align-items:center;gap:32px;flex-wrap:wrap}
+.hiring-panel p:last-child{margin:0}
+@media (max-width:900px){.careers-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.careers-grid{grid-template-columns:1fr}}
+@media (min-width:901px) and (max-width:1180px){.nav-wrap{gap:16px}#primary-nav{gap:0}#primary-nav>a,.products-toggle{padding:8px 8px;font-size:.875rem}.nav-contact{margin-left:4px;padding:8px 12px!important}.brand img{width:140px}}
+@media (min-width:901px) and (max-width:1180px){.brand{flex-shrink:0}}
+@media (min-width:901px) and (max-width:1000px){.nav-contact .icon{display:none}#primary-nav>a,.products-toggle{padding:8px 6px;font-size:.8125rem}.brand img{width:120px}}
