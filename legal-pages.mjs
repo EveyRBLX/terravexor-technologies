@@ -58,8 +58,8 @@ export const termsBody = legalPage([
  ['billing','Plans, prices, and renewals',[
   'When paid subscriptions are available for your workspace, an authorized administrator can select the plan, device license quantity, and billing term. Stripe Checkout displays the price, currency, interval, and terms for the order. Monthly and annual plans renew at the applicable interval unless canceled before renewal. Review any price or billing changes displayed before confirming a plan or quantity change.'
  ]],
- ['trials','Free trials',[
-  'Where offered, eligible first subscriptions can start with a 30-day free trial. Checkout displays the trial terms and the price after the trial. If no eligible payment method is available when the trial ends, the subscription is configured to cancel. If you add a payment method and keep the subscription, Stripe can charge the plan price when the trial ends.'
+ ['trials','Paid Business evaluation',[
+  'One $25 USD payment covers all devices in one organization for 30 days from payment. The evaluation does not renew. Each organization may purchase it once. Upgrading is optional. A credit of up to $25 applies to the first Business invoice, limited to the invoice subtotal. Unused credit does not carry forward. Existing free trials keep their original checkout terms.'
  ]],
  ['cancellation','Payment methods, invoices, and cancellation',[
   'When available, open the Stripe Customer Portal from Workspaces under Administration and Billing. You can manage a payment method, view invoices, and request cancellation there. Review the cancellation effective date before confirming. If you cannot access the portal or believe a charge is incorrect, contact support with your workspace name and invoice reference. Applicable purchase terms and law govern refunds.'
