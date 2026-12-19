@@ -137,7 +137,7 @@ page('/thank-you/','Inquiry received','Your inquiry has been submitted to Terrav
 page('/404.html','Page not found','The requested Terravexor page could not be found.',intro('404','Let’s find<br>the right place.','This page may have moved as Terravexor’s website evolves.')+'<section class="container confirmation-links">'+button('/','Go to the homepage')+button('/products/','Browse products',true)+'</section>');
 
 const plans = [
- {name:'Business evaluation',price:'$25 one-time',limit:'31 days · All devices in one workspace',description:'Enrollment is temporarily paused. One evaluation per organization. No automatic renewal. Upgrade to Business for up to $25 off your first invoice.',action:'View trial in Billing',url:'https://admin.terravexor.com/workspaces/billing?intent=evaluation'},
+ {name:'Business evaluation',price:'$25 one-time',limit:'31 days · All devices in one workspace',description:'One evaluation per organization. Auto-renewal is off by default. Upgrade to Business for up to $25 off your first invoice.',action:'Start Trial',url:'https://admin.terravexor.com/workspaces/billing?intent=evaluation'},
  {name:'Business',price:'$9 per device / month',limit:'or $7 per device / month billed annually ($84 upfront, save 22%)',description:'Choose monthly or annual billing in your workspace. Pay in USD at checkout. Renews until canceled.',action:'Buy Now',url:'https://admin.terravexor.com/workspaces/billing?intent=buy'},
  {name:'Enterprise',price:'Contact sales',limit:'For larger or specialized deployments',description:'Discuss device management, identity, onboarding and support requirements with Terravexor.',action:'Contact sales',url:'/contact/?topic=Terravexor%20Control%20Center'}
 ];
