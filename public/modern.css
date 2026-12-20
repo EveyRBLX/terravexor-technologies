@@ -442,3 +442,18 @@ footer{border-top:1px solid var(--line);background:var(--softer)}
 .career-card.is-closed{display:none}
 
 .custom-hero{width:100%;height:auto;border-radius:16px}.custom-hero[hidden],.custom-hero:not([hidden])+.product-window{display:none}
+
+/* Hands-on resources */
+.demo-tour{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);align-items:center;gap:clamp(28px,5vw,80px);padding-block:clamp(42px,7vw,98px)}
+.demo-tour h1{font-size:clamp(2.1rem,4vw,3.4rem);letter-spacing:-.04em}
+.demo-tour .film-player{min-width:0;margin:0}
+.demo-tour video{width:100%;height:auto;display:block}
+.guide-list{scroll-margin-top:100px;padding-block:16px 32px}
+.guide-step{display:grid;grid-template-columns:56px minmax(0,1fr);gap:24px;padding:32px 0;border-top:1px solid var(--line)}
+.guide-num{background:var(--accent-soft);color:var(--accent);border-radius:12px;display:grid;place-items:center;width:52px;height:52px;font-size:1.1rem;font-weight:650}
+.guide-step h2{font-size:clamp(1.3rem,2.2vw,1.65rem);margin:0 0 10px}
+.guide-step p{max-width:75ch;margin:0 0 14px;line-height:1.7}
+.availability-panel .button-row,.demo-tour .button-row{margin-top:22px}
+.contact-form,.form-row label,.contact-form select,.contact-layout>*{min-width:0;max-width:100%}
+@media(max-width:900px){.demo-tour{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.guide-step{gap:12px;grid-template-columns:34px minmax(0,1fr);padding:24px 0}.guide-num{height:34px;width:34px;font-size:.875rem}.availability-panel{padding:22px}.availability-panel .button,.demo-tour .button{width:100%;white-space:normal;text-align:center}}

@@ -17,7 +17,7 @@ test('all public navigation targets resolve',()=>{
    if(!fs.existsSync(path.join(root,target)))missing.push(path.relative(root,file)+': '+target);
   }
  }
- assert.deepEqual(missing,[]);assert.equal(html.length,22);
+ assert.deepEqual(missing,[]);assert.equal(html.length,24);
 });
 test('Control Center, Endpoint and roadmap pages state the correct availability',()=>{
  for(const slug of ['control-center','endpoint'])assert.match(read('products/'+slug), /class="status"><i><\/i> Early access/);
@@ -99,4 +99,29 @@ test('button and small label edits preserve links and arrows',()=>{
  assert.match(home,/<a class="button" href="\/plans\/"><span data-copy="btn-[^"]+">[^<]+<\/span><svg/);
  assert.match(home,/class="hero-badge"><i><\/i><span data-copy="note-/);
  assert.match(home,/class="availability"><svg.*?<\/svg><span data-copy="note-/);
+});
+
+test('sample data and paid evaluation have separate paths',()=>{
+ const tour=read('demo');
+ assert.match(tour,/simulated users and devices/);
+ assert.match(tour,/demo\.terravexor\.com\/workspaces\/devices/);
+ assert.match(tour,/Renewal is on by default/);
+ assert.match(read('plans'),/billing\?intent=evaluation/);
+ assert.match(read('plans'),/billing\?intent=buy/);
+ assert.match(read('resources'),/terravexor-endpoint-releases\/releases\/latest/);
+ assert.doesNotMatch(read('resources'),/no released Terravexor|four products on our roadmap/);
+ assert.match(read('guides'),/Enroll and approve/);
+ assert.match(read('security'),/delegated Microsoft Graph/);
+ assert.match(read('security'),/install apps/);
+ assert.match(read('careers'),/Apply now/);
+ assert.match(read('contact'),/name="organization"/);
+ assert.match(read('contact'),/name="devices"/);
+ assert.doesNotMatch(read('support'),/name="devices"/);
+});
+test('each editor ID is unique per page',()=>{
+ for(const f of fs.readdirSync(path.join(root,'editor'))){
+  const {body}=JSON.parse(fs.readFileSync(path.join(root,'editor',f),'utf8'));
+  const ids=[...body.matchAll(/data-copy="([^"]+)"/g)].map(m=>m[1]);
+  assert.equal(new Set(ids).size,ids.length,f);
+ }
 });
