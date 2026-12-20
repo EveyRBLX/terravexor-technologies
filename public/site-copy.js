@@ -16,7 +16,7 @@ function renderExtra(section,b,live){
  const body=document.createElement(b.kind==='button'?'a':'p');
  if(b.kind==='frame'){
   Object.assign(box.style,{padding:'clamp(18px,4vw,42px)',border:'1px solid #bdd2e7',borderRadius:'18px',background:'#f1f7fd',color:'#112d49',marginBlock:'20px'});
-  const heading=document.createElement('h2');heading.textContent=b.title;box.append(heading);
+  const heading=document.createElement('h2');heading.style.color='#112d49';heading.textContent=b.title;box.append(heading);
  }
  if(b.kind==='button'){body.className='button';if(live)body.setAttribute('href',b.url)}
  body.style.whiteSpace='pre-wrap';body.textContent=b.text;
