@@ -1,10 +1,44 @@
 // Updates between static deployments. Never evaluate staff-provided HTML.
 (()=>{
+function layoutGroups(main){
+ const groups=[];
+ function add(kind,nodes){
+  const ids=nodes.map(n=>(n.matches('[data-copy]')?n:n.querySelector('[data-copy]'))?.getAttribute('data-copy')||(n.matches('.trust-strip')?'trust':''));
+  if(nodes.length<2||ids.includes('')||new Set(ids).size!==nodes.length)return;
+  groups.push({key:'order-'+kind+'-'+[...ids].sort()[0],kind,nodes,ids});
+ }
+ if(!main.querySelector('.evaluate-section'))add('sections',Array.from(main.querySelectorAll(':scope > section')));
+ main.querySelectorAll('.feature-grid,.featured-grid,.product-grid,.values-grid,.resource-grid,.careers-grid,.related-grid,.solution-list').forEach(grid=>add('cards',Array.from(grid.children)));
+ const parents=new Set();
+ main.querySelectorAll('[data-copy]').forEach(n=>{
+  const item=n.closest('a,.hero-badge,.availability,figcaption,.eyebrow')||n;
+  if(item.parentElement)parents.add(item.parentElement);
+ });
+ parents.forEach(parent=>{
+  if(parent.closest('form,.evaluate-section,table,.product-window'))return;
+  const items=Array.from(parent.children).filter(n=>n.matches('h1[data-copy],h2[data-copy],h3[data-copy],p[data-copy],.button-row,a,.hero-badge,.availability,.eyebrow')&&(n.matches('[data-copy]')||n.querySelector('[data-copy]')));
+  add(parent.matches('.button-row')?'buttons':'blocks',items);
+ });
+ return groups;
+}
+function ordered(group,value){
+ const ids=value?.split(',')||[];
+ return ids.length===group.ids.length&&new Set(ids).size===ids.length&&ids.every(id=>group.ids.includes(id))?ids:group.ids;
+}
+function arrange(group,value){
+ const nodes=ordered(group,value).map(id=>group.nodes[group.ids.indexOf(id)]);
+ const current=Array.from(nodes[0].parentElement.children).filter(n=>group.nodes.includes(n));
+ if(current.every((n,i)=>nodes[i]===n))return;
+ const slots=current.map(n=>{const slot=document.createComment('slot');n.before(slot);return slot});
+ slots.forEach((s,i)=>s.parentNode.replaceChild(nodes[i],s));
+}
  const key=document.currentScript.dataset.page;
  if(!key)return;
  fetch('https://admin.terravexor.com/api/public-copy?page='+encodeURIComponent(key),{credentials:'omit',referrerPolicy:'no-referrer'})
  .then(r=>r.ok?r.json():null).then(async fields=>{
  if(!fields)return;
+ const main=document.querySelector('main');
+ if(main)for(const group of layoutGroups(main))arrange(group,fields[group.key]);
  const nodes=Array.from(document.querySelectorAll('main [data-copy]'));
  // A restored original must also undo changes baked into an earlier deploy.
  const original=await fetch('/editor/'+key+'.json').then(r=>r.json());
